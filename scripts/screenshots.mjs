@@ -298,7 +298,22 @@ const gifs = [
   // Each animation also gets its dark twin (<file>-dark.gif), with the exact same setup.
 ].flatMap((g) => [g, { ...g, file: `${g.file}-dark`, theme: "dark" }]);
 
-const browser = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {});
+// --disable-partial-raster: a repaint redraws whole tiles. With partial raster, only the changed area of a tile is
+// redrawn over its previous content, so anti-aliased edges depended on the frames drawn before (CI timing).
+const browser = await chromium.launch({ args: ["--disable-partial-raster"], ...(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {}) });
+
+// Every animation of the page, as a page function: the document's and every shadow root's, nested ones included.
+// document.getAnimations() leaves out the shadow trees; a root's getAnimations() also lists the animations of
+// ::before / ::after pseudo-elements, which an element's leaves out.
+const PAGE_ANIMATIONS = `window.__animations = () => {
+  const out = new Set();
+  const walk = (root) => {
+    for (const a of root.getAnimations()) out.add(a);
+    for (const el of root.querySelectorAll("*")) if (el.shadowRoot) walk(el.shadowRoot);
+  };
+  walk(document);
+  return [...out];
+};`;
 
 // A fresh page per shot: re-running the scripts in the same realm would redeclare their globals.
 async function openCard(s) {
@@ -308,6 +323,7 @@ async function openCard(s) {
   await page.setContent(pageHtml(s.theme, s.width));
   await page.addScriptTag({ content: haElements(icons) });
   await page.addScriptTag({ content: cardJs });
+  await page.addScriptTag({ content: PAGE_ANIMATIONS });
   await page.evaluate(
     ({ type, config, states, events, entities, registry, todos, dark, panel, view }) => {
       const el = document.createElement(type);
@@ -340,7 +356,7 @@ const doClick = (page, s, step) => page.evaluate(({ type, click }) => {
   const sr = document.querySelector(type).shadowRoot;
   const el = [...sr.querySelectorAll(click.sel)].find((n) => !click.text || n.textContent.includes(click.text));
   el.click();
-  for (const a of document.getAnimations()) { a.pause(); a.currentTime = 0; }
+  for (const a of window.__animations()) { a.pause(); a.currentTime = 0; }
 }, { type: s.type, click: step.click });
 
 for (const s of shots) {
@@ -388,7 +404,7 @@ for (const s of gifs) {
       const frames = step.anim ? step.frames : 1;
       for (let i = 1; i <= frames; i++) {
         if (step.anim) {
-          await page.evaluate((t) => { for (const a of document.getAnimations()) { a.pause(); a.currentTime = t; } }, (step.anim * i) / frames);
+          await page.evaluate((t) => { for (const a of window.__animations()) { a.pause(); a.currentTime = t; } }, (step.anim * i) / frames);
         }
         await snap();
       }
