@@ -619,4 +619,14 @@ export var CC_PANEL_STYLE =
   '.form .frow > .ff { min-width: 140px; }' +
   '@media (max-width: 600px) { .page { padding: 8px; gap: 8px; } .backdrop { padding: 56px 8px 8px; } }';
 
+// Home Assistant paints the custom panel's wrapper (ha-panel-custom) with the page color, as an inline style:
+// make it transparent, so the page background a theme sets (ha-panel-background) shows behind the panel.
+{
+  const connected = CalendarPanel.prototype.connectedCallback;
+  CalendarPanel.prototype.connectedCallback = function (...args) {
+    const wrapper = this.parentElement;
+    if (wrapper?.localName === "ha-panel-custom") wrapper.style.backgroundColor = "transparent";
+    return connected?.apply(this, args);
+  };
+}
 if (!customElements.get('calendar-agenda-panel')) customElements.define('calendar-agenda-panel', CalendarPanel);
