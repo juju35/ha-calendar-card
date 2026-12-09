@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.14.5 - 2026-12-09
+
+### Fixes
+- The panel page is transparent, so the background a theme sets behind every page (`ha-panel-background`, Home Assistant 2026.12+, e.g. the ha-christmas scenery) shows behind the panel instead of being hidden by a flat color. Unchanged with themes that set no such background.
+
 ## 1.14.4 - 2026-11-29
 
 ### Fixes

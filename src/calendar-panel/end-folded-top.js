@@ -532,7 +532,7 @@ export class CalendarPanel extends CalendarAgendaCard {
 }
 
 export var CC_PANEL_STYLE =
-  ':host { display: block; height: auto; min-height: 100vh; background: var(--primary-background-color); color: var(--primary-text-color); }' +
+  ':host { display: block; height: auto; min-height: 100vh; background: transparent; color: var(--primary-text-color); }' +
   '.panel { position: relative; min-height: 100vh; }' +
   // The cards' banner across the page: no card corners, a larger title and icon, the menu button at its left.
   '.banner { margin: 0; border-radius: 0; padding: 0 16px 10px 4px; gap: 12px; }' +
