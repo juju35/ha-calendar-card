@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.14.8 - 2026-12-12
+
+### Fixes
+- Translations: a card drawn while its language file was loading is redrawn in that language once it is in, even when it is not on the page then (masonry view, a view kept in cache, a cold start of the Home Assistant app), as is its visual editor. A language file that fails to load is fetched again a few times, and the language picked in Home Assistant is fetched at once, before the cards are drawn.
+- Buttons: outlined on a see-through face, as on the other ha-* cards (no filled button); the main action keeps an accent outline and icon.
+
 ## 1.14.7 - 2026-12-10
 
 ### Fixes
