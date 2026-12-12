@@ -32,7 +32,7 @@ export const calendarPanel_FOLD_CSS = `
   .pf-pill { all:unset; position:relative; flex:none; width:48px; height:40px; box-sizing:border-box; border-radius:999px; cursor:pointer;
              display:grid; place-items:center; color:var(--primary-text-color); border:1px solid var(--divider-color, rgba(0,0,0,.12)); }
   .pf-pill:hover { background:color-mix(in srgb, currentColor 6%, transparent); }
-  .pf-pill[aria-selected="true"] { color:var(--pf-accent); border:1.5px solid var(--pf-accent); background:color-mix(in srgb, var(--pf-accent) 14%, transparent); }
+  .pf-pill[aria-selected="true"] { color:var(--pf-accent); border:1.5px solid var(--pf-accent); }
   .pf-pill:focus-visible { outline:2px solid var(--pf-accent); outline-offset:2px; }
   .pf-pill svg { width:20px; height:20px; fill:currentColor; flex:none; }
   .pf-pill ha-icon { --mdc-icon-size:20px; display:flex; }
@@ -53,7 +53,7 @@ export const calendarPanel_FOLD_CSS = `
   .pf-acts > *:focus-visible { outline:2px solid var(--pf-accent); outline-offset:2px; }
   .pf-acts > *[disabled] { opacity:.6; cursor:default; }
   .pf-acts svg { width:20px; height:20px; fill:currentColor; }
-  .pf-acts > .on { color:var(--pf-on, var(--pf-accent)); border:1.5px solid currentColor; background:color-mix(in srgb, currentColor 14%, transparent); }
+  .pf-acts > .on { color:var(--pf-on, var(--pf-accent)); border:1.5px solid currentColor; }
   .pf-acts ha-icon { --mdc-icon-size:20px; display:flex; }
   .pf-acts .spin svg, .pf-acts .spinning svg { animation:pf-spin 1s linear infinite; }
   @keyframes pf-spin { to { transform:rotate(360deg); } }

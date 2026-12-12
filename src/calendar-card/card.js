@@ -1072,7 +1072,9 @@ export class CalendarAgendaCard extends HTMLElement {
       '.wrange { flex: 1; text-align: center; font-size: 13px; font-weight: 500; color: var(--secondary-text-color); }' +
       '.wbtn { all: unset; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; cursor: pointer; color: var(--secondary-text-color); --mdc-icon-size: 20px; }' +
       '.wbtn:hover { background: color-mix(in srgb, var(--primary-text-color) 8%, transparent); }' +
-      '.wtoday { all: unset; cursor: pointer; font-size: 12px; font-weight: 500; padding: 2px 10px; border-radius: 12px; color: var(--cc-accent); border: 1px solid color-mix(in srgb, var(--cc-accent) 50%, transparent); }' +
+      // Today: a neutral outlined button (ha-* charter), the accent on hover.
+      '.wtoday { all: unset; cursor: pointer; font-size: 12px; font-weight: 500; padding: 2px 10px; border-radius: 12px; color: var(--primary-text-color); border: 1px solid color-mix(in srgb, var(--primary-text-color, #212121) 18%, transparent); }' +
+      '.wtoday:hover:not([disabled]) { background: color-mix(in srgb, var(--cc-accent) 8%, transparent); border-color: color-mix(in srgb, var(--cc-accent) 40%, transparent); }' +
       '.wbtn:focus-visible, .wtoday:focus-visible { outline: 2px solid var(--cc-accent); outline-offset: 1px; }' +
       '.week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }' +
       '.wcol { display: flex; flex-direction: column; gap: 4px; min-width: 0; padding: 4px 3px; border-radius: 8px; }' +
@@ -1185,12 +1187,15 @@ export class CalendarAgendaCard extends HTMLElement {
       '.pop .fbtns { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-top: 2px; }' +
       // Delete confirmation, under the popup's title.
       '.pconf { display: flex; flex-direction: column; gap: 8px; padding: 0 0 8px 14px; border-bottom: 1px solid var(--divider-color, rgba(128,128,128,0.15)); }' +
-      // No filled button: outlined, the main one in the calendar's colour, a delete in the error colour.
-      '.pop .fbtn { display: inline-flex; align-items: center; gap: 4px; padding: 6px 14px; border-radius: 10px; font-size: 13px; font-weight: 500; background: none;' +
-        ' color: var(--secondary-text-color); border: 1px solid color-mix(in srgb, var(--secondary-text-color) 35%, transparent); }' +
-      '.pop .fbtn.primary { color: color-mix(in srgb, var(--c) 55%, var(--primary-text-color)); border-color: color-mix(in srgb, var(--c) 55%, transparent); }' +
-      '.pop .fbtn.danger { --c: var(--error-color, #db4437); color: color-mix(in srgb, var(--c) 70%, var(--primary-text-color)); border-color: color-mix(in srgb, var(--c) 55%, transparent); }' +
-      '.pop .fbtn:hover:not([disabled]) { background: color-mix(in srgb, var(--c) 10%, transparent); }' +
+      // No filled button (ha-* charter): outlined on a see-through face; the main one gets the calendar's colour as its
+      // outline and icon, a delete the error colour.
+      '.pop .fbtn { display: inline-flex; align-items: center; gap: 4px; padding: 6px 14px; border-radius: 18px; font-size: 13px; font-weight: 500; background: transparent;' +
+        ' color: var(--primary-text-color); border: 1px solid color-mix(in srgb, var(--primary-text-color, #212121) 18%, transparent); }' +
+      '.pop .fbtn.primary, .pop .fbtn.danger { color: color-mix(in srgb, var(--c) 40%, var(--primary-text-color, #212121)); border-color: color-mix(in srgb, var(--c) 60%, transparent); }' +
+      '.pop .fbtn.primary ha-icon, .pop .fbtn.danger ha-icon { color: var(--c); }' +
+      '.pop .fbtn.danger { --c: var(--error-color, #db4437); }' +
+      '.pop .fbtn:hover:not([disabled]) { background: color-mix(in srgb, var(--c, var(--cc-accent)) 8%, transparent); border-color: color-mix(in srgb, var(--c, var(--cc-accent)) 40%, transparent); }' +
+      '.pop .fbtn.primary:hover:not([disabled]), .pop .fbtn.danger:hover:not([disabled]) { border-color: color-mix(in srgb, var(--c) 60%, transparent); }' +
       '.pop .fbtn[disabled] { opacity: 0.6; cursor: default; }' +
       '.pop .fbtn ha-icon { --mdc-icon-size: 16px; }' +
       '.pdesc { font-size: 13px; line-height: 1.45; white-space: pre-wrap; word-break: break-word; color: var(--primary-text-color); padding: 8px 0 0 14px;' +
