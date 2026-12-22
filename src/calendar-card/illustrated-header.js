@@ -54,7 +54,7 @@ export function ccSceneSvg(uid, status, month, day, weekday) {
     // Tear-off calendar with today's date.
     '<g class="cc-cal" transform="translate(34 5)"><rect class="cc-shadow" x="2" y="3" width="44" height="52" rx="3"/>' +
     '<rect class="cc-page" width="44" height="52" rx="3"/><path class="cc-band" d="M3 0h38a3 3 0 0 1 3 3v10H0V3a3 3 0 0 1 3-3Z"/>' +
-    '<circle class="cc-hole" cx="11" cy="0" r="1.8"/><circle class="cc-hole" cx="33" cy="0" r="1.8"/>' +
+    '<path d="M4 13h36M2 50h32" stroke="#405478" opacity=".22"/><path d="M11 -3v6M33 -3v6" stroke="#8595af" stroke-width="2.5" stroke-linecap="round"/><circle class="cc-hole" cx="11" cy="0" r="1.8"/><circle class="cc-hole" cx="33" cy="0" r="1.8"/>' +
     `<text class="cc-month" x="22" y="9.8" text-anchor="middle">${ccEsc(month)}</text>` +
     `<text class="cc-day" x="22" y="38.5" text-anchor="middle">${ccEsc(day)}</text>` +
     `<text class="cc-wd" x="22" y="47.5" text-anchor="middle"${fit}>${ccEsc(weekday)}</text>` +

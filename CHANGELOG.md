@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.15.0 - 2026-12-22
+
+### Features
+- Add detail to the calendar binding in the illustrated header.
+
 ## 1.14.8 - 2026-12-12
 
 ### Fixes
