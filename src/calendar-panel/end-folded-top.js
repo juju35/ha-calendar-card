@@ -1,6 +1,7 @@
 // ── End of the folded top bar ──
 import { CC_MONTH_MAX, CC_PANEL_HIDDEN, CC_PANEL_VIEWS, ccRule } from "./sidebar-panel.js";
 import { calendarPanelFold } from "./core.js";
+import { CC_PHONE_CSS, calendarPanelPhoneWatch } from "./phone.js";
 
 // Contrast (ha-* charter: soft-shadowed cards): the cards stand out from the page and their rows from the cards, in a
 // light theme (deeper soft shadow, rows tinted from the text colour) as in a dark one (cards raised a step with a thin
@@ -83,6 +84,7 @@ export class CalendarPanel extends CalendarAgendaCard {
   _applyConfig() {
     var c = Object.assign({}, this._panel?.config || {});
     delete c.default_view;
+    delete c.phone_header;
     if (!c.entities && !c.entity) {
       if (!this._hass) return false;
       var st = this._hass.states || {};
@@ -98,6 +100,7 @@ export class CalendarPanel extends CalendarAgendaCard {
 
   _update() {
     super._update();
+    this._phone?.();
     this._syncMenu();
   }
 
@@ -342,7 +345,7 @@ export class CalendarPanel extends CalendarAgendaCard {
 
   _drawPage(cals, now) {
     var accent = cals[0]?.color || CC_COLORS[0];
-    var styles = this._styles(accent).replace('</style>', `${CC_PANEL_STYLE}</style>`);
+    var styles = this._styles(accent).replace('</style>', `${CC_PANEL_STYLE}${CC_PHONE_CSS}</style>`);
     if (!cals.length) {
       this.shadowRoot.innerHTML = `${styles}<div class="panel" lang="${ccEsc(this._fmtLang())}">${this._panelHeader(now)}` +
         `<div class="page"><div class="box empty"><ha-icon icon="mdi:calendar-blank-outline"></ha-icon>${this._t('no_calendar')}</div></div></div>`;
@@ -629,4 +632,6 @@ export var CC_PANEL_STYLE =
     return connected?.apply(this, args);
   };
 }
+// `phone_header: tall` in the panel's configuration
+calendarPanelPhoneWatch(CalendarPanel, (panel) => panel._panel?.config?.phone_header);
 if (!customElements.get('calendar-agenda-panel')) customElements.define('calendar-agenda-panel', CalendarPanel);

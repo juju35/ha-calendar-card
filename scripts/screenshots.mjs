@@ -232,6 +232,9 @@ const shots = [
       panel("panel-week", "week"),
       panel("panel-day", "day"),
       panel("panel-list", "list"),
+      // On a phone, with the normal header and the tall one (`phone_header: tall`).
+      { ...panel("phone", "month"), width: 390, height: 520 },
+      { ...panel("phone-tall", "month"), width: 390, height: 520, config: { phone_header: "tall" } },
       panel("panel-details", "month", (page) => page.locator("calendar-agenda-panel .mev", { hasText: "Boiler service" }).click()),
       panel("panel-add", "month", async (page) => {
         await page.locator("calendar-agenda-panel .hbtn.addb").click();
@@ -317,7 +320,7 @@ const PAGE_ANIMATIONS = `window.__animations = () => {
 
 // A fresh page per shot: re-running the scripts in the same realm would redeclare their globals.
 async function openCard(s) {
-  const page = await browser.newPage({ deviceScaleFactor: 2, viewport: { width: 1000, height: s.panel ? 760 : 2000 }, timezoneId: "UTC" });
+  const page = await browser.newPage({ deviceScaleFactor: 2, viewport: s.height ? { width: s.width + 32, height: s.height + 32 } : { width: 1000, height: s.panel ? 760 : 2000 }, timezoneId: "UTC" });
   await page.clock.setFixedTime(NOW);
   page.on("pageerror", (err) => console.error(`${s.file}: ${err.message}`));
   await page.setContent(pageHtml(s.theme, s.width));
@@ -367,10 +370,10 @@ for (const s of shots) {
   const box = await page.locator("#root").boundingBox();
   await page.screenshot({
     path: join(scratch, `${s.file}.png`),
-    clip: { x: 0, y: 0, width: s.width + 32, height: Math.ceil(box.height) + 32 },
+    clip: s.height ? { x: 16, y: 16, width: s.width, height: s.height } : { x: 0, y: 0, width: s.width + 32, height: Math.ceil(box.height) + 32 },
     animations: "disabled",
     // The panel is taller than its window: the whole page.
-    fullPage: !!s.panel,
+    fullPage: !!s.panel && !s.height,
   });
   keep(join(scratch, `${s.file}.png`), `${s.file}.png`);
   await page.close();

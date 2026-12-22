@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.16.0 - 2026-12-22
+
+### Features
+- Add `phone_header: tall` to the panel's configuration: a 118 px header on phones, with the scene under the title and the buttons.
+- Draw the header, the tabs and the folded bar up to the edges of the screen on phones with a status bar, a camera or a status capsule, their content staying clear of it.
+
 ## 1.15.0 - 2026-12-22
 
 ### Features

@@ -204,6 +204,7 @@ panel_custom:
     # require_admin: true   # to keep it for administrators
     config:                 # optional
       default_view: month   # month, week, day or list
+      phone_header: tall    # normal by default; tall: 118 px on phones, the desk under the title
       entities:             # every calendar by default (by name)
         - calendar.home
         - entity: calendar.work
@@ -211,7 +212,7 @@ panel_custom:
       school_holidays_calendar: calendar.school_holidays
 ```
 
-`config` takes the card options that apply to a calendar page (`entities`, `title`, `exclude`, `workday_entity`, `school_holidays_calendar`, `show_location`, `show_end_time`, `show_countdown`, `add_button`, `edit_buttons`, `illustration_theme`, `language`), plus `default_view`. Without `entities`, every calendar is shown (but the school holidays one). Pick a `url_path` other than `calendar`, which Home Assistant's own panel uses.
+`config` takes the card options that apply to a calendar page (`entities`, `title`, `exclude`, `workday_entity`, `school_holidays_calendar`, `show_location`, `show_end_time`, `show_countdown`, `add_button`, `edit_buttons`, `illustration_theme`, `language`), plus `default_view` and `phone_header`. Without `entities`, every calendar is shown (but the school holidays one). Pick a `url_path` other than `calendar`, which Home Assistant's own panel uses.
 
 | | Light | Dark |
 |---|---|---|
@@ -221,6 +222,13 @@ panel_custom:
 | List | <img src="https://raw.githubusercontent.com/juju35/ha-calendar-card/main/screenshots/panel-list.png" alt="panel list view" width="480"> | <img src="https://raw.githubusercontent.com/juju35/ha-calendar-card/main/screenshots/panel-list-dark.png" alt="panel list view dark" width="480"> |
 | Event details | <img src="https://raw.githubusercontent.com/juju35/ha-calendar-card/main/screenshots/panel-details.png" alt="panel event details" width="480"> | <img src="https://raw.githubusercontent.com/juju35/ha-calendar-card/main/screenshots/panel-details-dark.png" alt="panel event details dark" width="480"> |
 | New repeating event | <img src="https://raw.githubusercontent.com/juju35/ha-calendar-card/main/screenshots/panel-add.png" alt="panel new event with a repeat rule" width="480"> | <img src="https://raw.githubusercontent.com/juju35/ha-calendar-card/main/screenshots/panel-add-dark.png" alt="panel new event with a repeat rule dark" width="480"> |
+
+On a phone, with the normal header, then the tall one (`phone_header: tall`):
+
+| Light | Dark |
+|---|---|
+| <img src="https://raw.githubusercontent.com/juju35/ha-calendar-card/main/screenshots/phone.png" alt="On a phone" width="260"> | <img src="https://raw.githubusercontent.com/juju35/ha-calendar-card/main/screenshots/phone-dark.png" alt="On a phone, dark" width="260"> |
+| <img src="https://raw.githubusercontent.com/juju35/ha-calendar-card/main/screenshots/phone-tall.png" alt="On a phone, tall header" width="260"> | <img src="https://raw.githubusercontent.com/juju35/ha-calendar-card/main/screenshots/phone-tall-dark.png" alt="On a phone, tall header, dark" width="260"> |
 
 ## Screenshots
 
