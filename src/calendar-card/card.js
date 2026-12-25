@@ -306,7 +306,7 @@ export class CalendarAgendaCard extends HTMLElement {
     var todos = ccTodoLists(this._config, this._hass);
     var watched = cals.map((c) => c.entity).concat(todos.map((t) => t.entity), workday ? [workday] : []);
     var tick = `${watched.map((id) => this._hass.states[id]?.last_updated || '').join('|')}|${this._todoAt || 0}|${minute}|${this._detail}|${this._expanded}|${this._zoomed}|${!!this._adding}|${this._confirm}` +
-      `|${this._hass.language}|${loc.language}|${loc.time_format}|${tz}|${this._viewKey()}|${!!this._hass.themes?.darkMode}`;
+      `|${this._hass.language}|${loc.language}|${loc.time_format}|${tz}|${this._viewKey()}|${!!this._hass.themes?.darkMode}|${this._panelPath() || ''}`;
     if (this._sig != null && tick === this._tick) return;
     this._tick = tick;
     // Fetch again when the calendars, the range or the day change, when a calendar entity changes
@@ -327,7 +327,7 @@ export class CalendarAgendaCard extends HTMLElement {
       this._confirm, this._popErr, this._popBusy,
       minute, cals.map((c) => [c.entity, c.color, c.name]), this._hass.locale?.time_format, tz,
       workday ? this._hass.states[workday]?.state : '', this._todoAt || 0, todos.map((t) => t.name),
-      ccIsNight(this._hass, this._config)]);
+      ccIsNight(this._hass, this._config), this._panelPath()]);
     if (sig === this._sig) return;
     this._sig = sig;
     // A re-render patches the shadow DOM in place (ccMorph); should a node be replaced all the same, put the
@@ -569,7 +569,7 @@ export class CalendarAgendaCard extends HTMLElement {
     return '<div class="header">' + ccLogo(wd, now.getDate()) +
       `<div class="titles"><div class="tline">${this._config.show_title !== false ? `<div class="name">${ccEsc(this._config.title || this._t('agenda'))}</div>` : ''}` +
       `<span class="st" title="${ccEsc(sub)}" aria-label="${ccEsc(sub)}"><span class="dot"></span><span class="stt">${ccEsc(sub)}</span></span></div>${this._chipsHtml(now)}</div>` +
-      `${this._addButton()}${this._zoomButton()}</div>`;
+      `${this._openPanel()}${this._addButton()}${this._zoomButton()}</div>`;
   }
 
   // The illustrated header (default): the round calendar icon in the status colour, the title and the counter on
@@ -586,7 +586,7 @@ export class CalendarAgendaCard extends HTMLElement {
       `<div class="logo" title="${ccEsc(sub)}"><ha-icon icon="mdi:calendar"></ha-icon></div>` +
       `<div class="titles"><div class="tline">${this._config.show_title !== false ? `<div class="name">${ccEsc(this._config.title || this._t('agenda'))}</div>` : ''}` +
       `<span class="st" title="${ccEsc(sub)}" aria-label="${ccEsc(sub)}"><span class="dot"></span><span class="stt">${ccEsc(sub)}</span></span></div>${this._chipsHtml(now)}</div>` +
-      `<div class="hbtns">${this._addButton()}${this._zoomButton()}</div></div>`;
+      `<div class="hbtns">${this._openPanel()}${this._addButton()}${this._zoomButton()}</div></div>`;
   }
 
   // Status of the day for the header: an event under way (now), another one still ahead today or an all-day
@@ -865,6 +865,20 @@ export class CalendarAgendaCard extends HTMLElement {
   _compact() { return false; }
 
   _zoomButton() { return ''; }
+
+  // The address of the sidebar panel, wherever `panel_custom` puts it; undefined without it (Home Assistant leaves out
+  // of `hass.panels` the ones the user cannot open).
+  _panelPath() {
+    return Object.entries(this._hass?.panels || {}).find(([, p]) => p?.component_name === 'custom' && p.config?._panel_custom?.name === 'calendar-agenda-panel')?.[0];
+  }
+
+  // The header's round button that opens the panel.
+  _openPanel() {
+    var path = this._panelPath();
+    if (!path) return '';
+    var label = ccEsc(this._t('open_panel'));
+    return `<a class="open-panel" href="/${ccEsc(path)}" title="${label}" aria-label="${label}"><ha-icon icon="mdi:open-in-new"></ha-icon></a>`;
+  }
 
   _render(cals, now) {
     var c = this._config;
@@ -1200,11 +1214,11 @@ export class CalendarAgendaCard extends HTMLElement {
       '.pop .fbtn ha-icon { --mdc-icon-size: 16px; }' +
       '.pdesc { font-size: 13px; line-height: 1.45; white-space: pre-wrap; word-break: break-word; color: var(--primary-text-color); padding: 8px 0 0 14px;' +
         ' border-top: 1px solid var(--divider-color, rgba(128,128,128,0.15)); }' +
-      '.zoom { all: unset; flex: none; cursor: pointer; width: 24px; height: 24px; margin: -4px -4px -4px 0; border-radius: 50%;' +
+      '.zoom, .open-panel { all: unset; flex: none; cursor: pointer; width: 24px; height: 24px; margin: -4px -4px -4px 0; border-radius: 50%;' +
         ' display: grid; place-items: center; color: var(--secondary-text-color); }' +
-      '.zoom ha-icon { --mdc-icon-size: 16px; }' +
-      '.zoom:hover { background: color-mix(in srgb, var(--secondary-text-color) 16%, transparent); color: var(--primary-text-color); }' +
-      '.zoom:focus-visible { outline: 2px solid var(--primary-color, #03a9f4); outline-offset: 1px; }' +
+      '.zoom ha-icon, .open-panel ha-icon { --mdc-icon-size: 16px; }' +
+      '.zoom:hover, .open-panel:hover { background: color-mix(in srgb, var(--secondary-text-color) 16%, transparent); color: var(--primary-text-color); }' +
+      '.zoom:focus-visible, .open-panel:focus-visible { outline: 2px solid var(--primary-color, #03a9f4); outline-offset: 1px; }' +
       // The counter pill; on a very narrow card only its dot is left.
       '.st { display: inline-flex; align-items: center; gap: 4px; flex: 0 1 auto; min-width: 0; overflow: hidden; padding: 1px 8px; border-radius: 12px; font-size: 11px; font-weight: 500;' +
         ' white-space: nowrap; background: color-mix(in srgb, var(--cc-accent) 15%, transparent);' +

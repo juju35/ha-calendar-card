@@ -1,5 +1,6 @@
 // CcI18n — "ro"; a missing key falls back to English.
 export default {
+  open_panel: 'Deschide panoul',
   agenda: 'Agendă',
   today: 'Astăzi',
   prev_week: 'Săptămâna anterioară',

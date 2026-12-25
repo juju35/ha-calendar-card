@@ -87,6 +87,7 @@ const pageHtml = (theme, width) => `<!doctype html><html><head><meta charset="ut
 const icons = {
   "alert-circle-outline": "M11,15H13V17H11V15M11,7H13V13H11V7M12,2C6.47,2 2,6.5 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M12,20A8,8 0 0,1 4,12A8,8 0 0,1 12,4A8,8 0 0,1 20,12A8,8 0 0,1 12,20Z",
   "arrow-collapse": "M19.5,3.09L15,7.59V4H13V11H20V9H16.41L20.91,4.5L19.5,3.09M4,13V15H7.59L3.09,19.5L4.5,20.91L9,16.41V20H11V13H4Z",
+  "open-in-new": "M14,3V5H17.59L7.76,14.83L9.17,16.24L19,6.41V10H21V3M19,19H5V5H12V3H5C3.89,3 3,3.9 3,5V19A2,2 0 0,0 5,21H19A2,2 0 0,0 21,19V12H19V19Z",
   "arrow-expand": "M10,21V19H6.41L10.91,14.5L9.5,13.09L5,17.59V14H3V21H10M14.5,10.91L19,6.41V10H21V3H14V5H17.59L13.09,9.5L14.5,10.91Z",
   "check": "M21,7L9,19L3.5,13.5L4.91,12.09L9,16.17L19.59,5.59L21,7Z",
   "check-all": "M0.41,13.41L6,19L7.41,17.58L1.83,12M22.24,5.58L11.66,16.17L7.5,12L6.07,13.41L11.66,19L23.66,7M18,7L16.59,5.58L10.24,11.93L11.66,13.34L18,7Z",
@@ -337,7 +338,8 @@ async function openCard(s) {
         el.narrow = false;
       } else el.setConfig({ type: `custom:${type}`, entities, ...config });
       el.hass = {
-        states, entities: registry, devices: {}, language: "en", themes: { darkMode: dark }, locale: { language: "en", time_format: "24" },
+        states, entities: registry, devices: {}, language: "en", themes: { darkMode: dark },
+        panels: { "calendar-agenda": { component_name: "custom", config: { _panel_custom: { name: "calendar-agenda-panel" } } } }, locale: { language: "en", time_format: "24" },
         callService: async () => {},
         callApi: async (_method, path) => events[path.split("?")[0].replace("calendars/", "")] || [],
         callWS: async (msg) => (msg.type === "todo/item/list" ? { items: todos[msg.entity_id] || [] } : null),

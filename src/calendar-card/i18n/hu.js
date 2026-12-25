@@ -1,5 +1,6 @@
 // CcI18n — "hu"; a missing key falls back to English.
 export default {
+  open_panel: 'Panel megnyitása',
   agenda: 'Napirend',
   today: 'Ma',
   prev_week: 'Előző hét',

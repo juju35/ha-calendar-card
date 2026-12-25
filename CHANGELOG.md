@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+### Features
+- **Cards**: with the sidebar panel in the configuration, a round button at the top right of the header opens it.
+
 ## 1.16.0 - 2026-12-22
 
 ### Features

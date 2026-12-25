@@ -52,6 +52,9 @@ export class CalendarPanel extends CalendarAgendaCard {
 
   get panel() { return this._panel; }
 
+  // The cards' button to the panel: not in the panel itself.
+  _openPanel() { return ''; }
+
   set route(route) {
     this._route = route;
     var view = String(route?.path || '').split('/')[1];

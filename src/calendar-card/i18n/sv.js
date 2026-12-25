@@ -1,5 +1,6 @@
 // CcI18n — "sv"; a missing key falls back to English.
 export default {
+  open_panel: 'Öppna panelen',
   agenda: 'Schema',
   today: 'I dag',
   prev_week: 'Föregående vecka',

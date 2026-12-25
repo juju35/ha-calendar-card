@@ -1,5 +1,6 @@
 // CcI18n — "nl"; a missing key falls back to English.
 export default {
+  open_panel: 'Paneel openen',
   agenda: 'Agenda',
   today: 'Vandaag',
   prev_week: 'Vorige week',

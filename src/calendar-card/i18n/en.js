@@ -1,5 +1,6 @@
 // CcI18n — "en" (the source every other language follows).
 export default {
+  open_panel: 'Open the panel',
   agenda: 'Agenda',
   today: 'Today',
   prev_week: 'Previous week',

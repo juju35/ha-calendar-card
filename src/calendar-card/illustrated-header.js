@@ -92,13 +92,13 @@ export var CC_SCENE_STYLE =
   '.banner.night .chip { color: rgba(255,255,255,.85); background: rgba(255,255,255,.12); }' +
   // The header buttons: 24 px frosted discs on the banner's top line, the detail button in the top-right corner.
   '.hbtns { position: absolute; top: 5px; right: 5px; z-index: 2; display: flex; gap: 4px; }' +
-  '.hbtns .addb, .hbtns .zoom { all: unset; box-sizing: border-box; display: grid; place-items: center; cursor: pointer; margin: 0; width: 24px; height: 24px; border-radius: 50%;' +
+  '.hbtns :is(.addb, .zoom, .open-panel) { all: unset; box-sizing: border-box; display: grid; place-items: center; cursor: pointer; margin: 0; width: 24px; height: 24px; border-radius: 50%;' +
   ' color: #33506b; background: rgba(255,255,255,.55); box-shadow: inset 0 0 0 1px rgba(255,255,255,.7); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); --mdc-icon-size: 16px; }' +
-  '.hbtns .addb ha-icon, .hbtns .zoom ha-icon { --mdc-icon-size: 16px; }' +
-  '.hbtns .addb:hover, .hbtns .zoom:hover { background: rgba(255,255,255,.75); color: #33506b; }' +
-  '.night .hbtns .addb, .night .hbtns .zoom { color: #fff; background: rgba(255,255,255,.12); box-shadow: inset 0 0 0 1px rgba(255,255,255,.2); }' +
-  '.night .hbtns .addb:hover, .night .hbtns .zoom:hover { background: rgba(255,255,255,.22); color: #fff; }' +
-  '.hbtns .addb:focus-visible, .hbtns .zoom:focus-visible { outline: 2px solid var(--primary-color, #03a9f4); outline-offset: 2px; }' +
+  '.hbtns :is(.addb, .zoom, .open-panel) ha-icon { --mdc-icon-size: 16px; }' +
+  '.hbtns :is(.addb, .zoom, .open-panel):hover { background: rgba(255,255,255,.75); color: #33506b; }' +
+  '.night .hbtns :is(.addb, .zoom, .open-panel) { color: #fff; background: rgba(255,255,255,.12); box-shadow: inset 0 0 0 1px rgba(255,255,255,.2); }' +
+  '.night .hbtns :is(.addb, .zoom, .open-panel):hover { background: rgba(255,255,255,.22); color: #fff; }' +
+  '.hbtns :is(.addb, .zoom, .open-panel):focus-visible { outline: 2px solid var(--primary-color, #03a9f4); outline-offset: 2px; }' +
   '.cc-desk { position: absolute; left: 0; right: 0; bottom: 0; height: 10px; background: #b98a5c; box-shadow: inset 0 2px 0 #d4a878; }' +
   '.night .cc-desk { background: #4a3a2c; box-shadow: inset 0 2px 0 #5c4836; }' +
   '.cc-scene { position: absolute; right: 0; bottom: 10px; width: 150px; height: 80px; pointer-events: none; font-family: inherit; }' +
@@ -143,7 +143,8 @@ export var CC_SCENE_STYLE =
   '@keyframes cc-steam { 0% { opacity: 0; transform: translateY(3px); } 30% { opacity: .9; } 100% { opacity: 0; transform: translateY(-5px); } }' +
   '@keyframes cc-sway { from { transform: rotate(-4deg); } to { transform: rotate(4deg); } }' +
   // A narrow card: the sky alone stays, the text gets the room.
-  '@container (max-width: 300px) { .cc-scene { display: none; } .banner > .titles { margin-right: 30px; } }' +
+  '@container (max-width: 300px) { .cc-scene { display: none; } .banner > .titles { margin-right: 30px; }' +
+  ' .banner:has(> .hbtns > :nth-child(2)) > .titles { margin-right: 50px; } .banner:has(> .hbtns > :nth-child(3)) > .titles { margin-right: 78px; } }' +
   '@media (prefers-reduced-motion: reduce) { .banner *, .banner *::before { animation: none !important; } }';
 
 export var ccInDialog = (ev) => ev.composedPath().some((n) => ['ha-more-info-dialog', 'ha-dialog', 'dialog'].indexOf(n.localName) >= 0);
