@@ -1,5 +1,6 @@
 // CcI18n — "cs"; a missing key falls back to English.
 export default {
+  open_panel: 'Otevřít panel',
   agenda: 'Program',
   today: 'Dnes',
   prev_week: 'Předchozí týden',

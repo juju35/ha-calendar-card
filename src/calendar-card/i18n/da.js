@@ -1,5 +1,6 @@
 // CcI18n — "da"; a missing key falls back to English.
 export default {
+  open_panel: 'Åbn panelet',
   agenda: 'Aftaler',
   today: 'I dag',
   prev_week: 'Forrige uge',

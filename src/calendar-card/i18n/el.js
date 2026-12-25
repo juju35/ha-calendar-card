@@ -1,5 +1,6 @@
 // CcI18n — "el"; a missing key falls back to English.
 export default {
+  open_panel: 'Άνοιγμα πίνακα',
   agenda: 'Ατζέντα',
   today: 'Σήμερα',
   prev_week: 'Προηγούμενη εβδομάδα',

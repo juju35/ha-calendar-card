@@ -828,7 +828,7 @@ test("narrow header: the title keeps a few characters, the pill shrinks to its d
       assert.doesNotMatch(narrow, /\.titles[^{]*\{[^}]*margin-left: -/);
     }
     const card = await render(Mini, events);
-    assert.match(cssRule(card.shadowRoot.innerHTML, ".zoom"), /flex: none/);
+    assert.match(cssRule(card.shadowRoot.innerHTML, ".zoom, .open-panel"), /flex: none/);
     // The mini card keeps the full card's 40px logo: no mini-only size.
     assert.doesNotMatch(card.shadowRoot.innerHTML, /\.mini \.logo \{/);
     assert.match(cssRule(card.shadowRoot.innerHTML, ".logo"), /width: 40px; height: 40px;/);
@@ -1809,4 +1809,15 @@ test("night picture follows the dark theme alone, unless illustration_theme forc
   card.setConfig({ entities: ["calendar.home"], illustration_theme: "night" });
   card.hass = sky("above_horizon", false);
   assert.match(card.shadowRoot.innerHTML, /banner [a-z]+ night/);
+});
+
+test("the header's button opens the sidebar panel at its address, only with the panel", async () => {
+  const card = await render(CalendarAgendaCard, {});
+  assert.equal(card._openPanel(), "");
+  assert.doesNotMatch(card._headerHtml(new Date(), ""), /open-panel/);
+  card._hass.panels = { agenda: { component_name: "custom", config: { _panel_custom: { name: "calendar-agenda-panel" } } }, map: { component_name: "map" } };
+  const link = /<a class="open-panel" href="\/agenda" title="Open the panel" aria-label="Open the panel">/;
+  assert.match(card._headerHtml(new Date(), ""), link);
+  card._config = { ...card._config, illustration: false };
+  assert.match(card._headerHtml(new Date(), ""), link);
 });

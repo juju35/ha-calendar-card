@@ -1,5 +1,6 @@
 // CcI18n — "pl"; a missing key falls back to English.
 export default {
+  open_panel: 'Otwórz panel',
   agenda: 'Terminarz',
   today: 'Dzisiaj',
   prev_week: 'Poprzedni tydzień',

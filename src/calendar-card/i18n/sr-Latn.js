@@ -1,5 +1,6 @@
 // CcI18n — "sr-Latn"; a missing key falls back to English.
 export default {
+  open_panel: 'Otvori panel',
   agenda: 'Agenda',
   today: 'Danas',
   prev_week: 'Prethodna nedelja',

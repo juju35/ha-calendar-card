@@ -1,5 +1,6 @@
 // CcI18n — "it"; a missing key falls back to English.
 export default {
+  open_panel: 'Apri il pannello',
   agenda: 'Agenda',
   today: 'Oggi',
   prev_week: 'Settimana precedente',

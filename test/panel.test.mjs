@@ -141,3 +141,9 @@ test("an end of repeat before the start is refused", async () => {
   await p._saveForm();
   assert.ok(p._form.error);
 });
+
+test("the panel's own header has no button to the panel", () => {
+  const p = new CalendarPanel();
+  p._hass = { language: "en", panels: { agenda: { component_name: "custom", config: { _panel_custom: { name: "calendar-agenda-panel" } } } } };
+  assert.equal(p._openPanel(), "");
+});

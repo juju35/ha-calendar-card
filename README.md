@@ -230,6 +230,8 @@ On a phone, with the normal header, then the tall one (`phone_header: tall`):
 | <img src="https://raw.githubusercontent.com/juju35/ha-calendar-card/main/screenshots/phone.png" alt="On a phone" width="260"> | <img src="https://raw.githubusercontent.com/juju35/ha-calendar-card/main/screenshots/phone-dark.png" alt="On a phone, dark" width="260"> |
 | <img src="https://raw.githubusercontent.com/juju35/ha-calendar-card/main/screenshots/phone-tall.png" alt="On a phone, tall header" width="260"> | <img src="https://raw.githubusercontent.com/juju35/ha-calendar-card/main/screenshots/phone-tall-dark.png" alt="On a phone, tall header, dark" width="260"> |
 
+With the panel in your configuration, a round button at the top right of the cards' header opens it, whatever its `url_path`; it stays hidden for the users who cannot open the panel (`require_admin`).
+
 ## Screenshots
 
 | Light | Dark |

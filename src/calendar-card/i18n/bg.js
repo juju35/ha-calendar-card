@@ -1,5 +1,6 @@
 // CcI18n — "bg"; a missing key falls back to English.
 export default {
+  open_panel: 'Отвори панела',
   agenda: 'График',
   today: 'Днес',
   prev_week: 'Предишна седмица',

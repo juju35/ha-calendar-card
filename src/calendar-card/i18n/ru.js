@@ -1,5 +1,6 @@
 // CcI18n — "ru"; a missing key falls back to English.
 export default {
+  open_panel: 'Открыть панель',
   agenda: 'События',
   today: 'Сегодня',
   prev_week: 'Предыдущая неделя',

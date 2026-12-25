@@ -1,5 +1,6 @@
 // CcI18n — "uk"; a missing key falls back to English.
 export default {
+  open_panel: 'Відкрити панель',
   agenda: 'Розклад',
   today: 'Сьогодні',
   prev_week: 'Попередній тиждень',
