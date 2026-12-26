@@ -311,10 +311,22 @@ export class CalendarPanel extends CalendarAgendaCard {
   // ── Drawing ──
   _render(cals, now) {
     var folded = Boolean(this.hasAttribute?.('pf-folded'));
+    this._keepHeight();
     this._fold?.detach();
     this._fold = null;
     this._drawPage(cals, now);
     this._attachFold(folded);
+  }
+
+  // The page keeps its height until the next frame: the folded bar takes the dates' navigation out of it before it is
+  // measured, and the page, shorter for an instant, would move its scroll position.
+  _keepHeight() {
+    if (!this.style || !globalThis.requestAnimationFrame) return;
+    this.style.minHeight = `${this.offsetHeight}px`;
+    cancelAnimationFrame(this._heightFrame);
+    this._heightFrame = requestAnimationFrame(() => {
+      this.style.minHeight = '';
+    });
   }
 
   disconnectedCallback() {
