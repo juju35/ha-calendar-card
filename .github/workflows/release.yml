@@ -63,11 +63,11 @@ jobs:
             echo "exists=false" >> "$GITHUB_OUTPUT"
           fi
 
+      # The tests ran in the validate job, on this same commit and with Chromium.
       - name: Check build and notes
         if: steps.version.outputs.exists == 'false'
         run: |
           npm ci
-          npm test
           npm run check
           .github/scripts/release-notes.sh "${{ steps.version.outputs.version }}" "${{ steps.version.outputs.previous }}" > notes.md
           test -s notes.md

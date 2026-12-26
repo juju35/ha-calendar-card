@@ -1,4 +1,4 @@
-// The panel's page does not move when it is drawn again on a phone (skipped without Chromium): the folded top bar takes
+// The panel's page does not move when it is drawn again on a phone (skipped without Chromium, but not in CI): the folded top bar takes
 // the dates' navigation out of the page before it is measured.
 // Without the browser's scroll anchoring, which hides the jump in Chromium.
 import assert from "node:assert/strict";
@@ -9,7 +9,10 @@ let chromium;
 try {
   ({ chromium } = await import("playwright"));
 } catch {}
-const browser = await chromium?.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {}).catch(() => null);
+const browser = await chromium?.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {}).catch((err) => {
+  if (process.env.CI) throw err;
+  return null;
+});
 test.after(() => browser?.close());
 
 test("a redraw keeps the scroll of the panel on a phone", { skip: !browser && "no Chromium" }, async () => {
