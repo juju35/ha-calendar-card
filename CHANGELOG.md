@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.17.1 - 2026-12-26
+
+### Fixes
+- **Panel**: on a phone, the page no longer moves by a few lines when the calendar is drawn again while its bottom is shown.
+
 ## 1.17.0 - 2026-12-25
 
 ### Features
