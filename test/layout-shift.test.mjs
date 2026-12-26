@@ -1,7 +1,7 @@
 // State updates patch the cards in place: an update of an entity the card does not use changes nothing in its shadow
 // DOM, a new render (the minute tick, a fetch) keeps every node (no innerHTML rebuild, so nothing shows anew for a
 // frame and the Sections view does not reflow, the page jumping by itself), and the card's height does not move.
-// Needs the built card and Playwright's Chromium (CHROMIUM_PATH=… to use another); skipped without them.
+// Needs the built card and Playwright's Chromium (CHROMIUM_PATH=… to use another); skipped without them, but not in CI.
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { test } from "node:test";
@@ -14,6 +14,7 @@ try {
   const { chromium } = await import("playwright");
   browser = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {});
 } catch (err) {
+  if (process.env.CI) throw err;
   why = err.message.split("\n")[0];
 }
 const skip = browser ? false : `no browser: ${why}`;
