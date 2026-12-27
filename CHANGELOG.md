@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.17.2 - 2026-12-27
+
+### Fixes
+- **Panel**: the page is updated in place when it is drawn again, every minute, instead of being rewritten whole: icons, animations, scroll and focus stay as they are.
+
 ## 1.17.1 - 2026-12-26
 
 ### Fixes

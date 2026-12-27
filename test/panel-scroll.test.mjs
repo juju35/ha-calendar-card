@@ -46,12 +46,19 @@ test("a redraw keeps the scroll of the panel on a phone", { skip: !browser && "n
     const drawn = el.shadowRoot.querySelector(".panel");
     const state = () => [window.scrollY, document.scrollingElement.scrollHeight, el.hasAttribute("pf-folded"), el.style.minHeight];
     const before = state();
+    let draws = 0;
+    const page = el._drawPage;
+    el._drawPage = function (...args) {
+      draws++;
+      return page.apply(this, args);
+    };
     el._sig = null;
     el._tick = null;
     el._update();
     await frames(6);
-    return { redrawn: !drawn.isConnected, before, after: state() };
+    return { draws, kept: drawn.isConnected, before, after: state() };
   });
-  assert.ok(out.redrawn && out.before[0] > 0 && out.before[2], "drawn again, scrolled and folded");
+  assert.ok(out.draws && out.before[0] > 0 && out.before[2], "drawn again, scrolled and folded");
+  assert.ok(out.kept, "drawn again in place");
   assert.deepEqual(out.after, out.before);
 });
