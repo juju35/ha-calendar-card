@@ -362,8 +362,8 @@ export class CalendarPanel extends CalendarAgendaCard {
     var accent = cals[0]?.color || CC_COLORS[0];
     var styles = this._styles(accent).replace('</style>', `${CC_PANEL_STYLE}${CC_PHONE_CSS}</style>`);
     if (!cals.length) {
-      this.shadowRoot.innerHTML = `${styles}<div class="panel" lang="${ccEsc(this._fmtLang())}">${this._panelHeader(now)}` +
-        `<div class="page"><div class="box empty"><ha-icon icon="mdi:calendar-blank-outline"></ha-icon>${this._t('no_calendar')}</div></div></div>`;
+      ccMorph(this.shadowRoot, `${styles}<div class="panel" lang="${ccEsc(this._fmtLang())}">${this._panelHeader(now)}` +
+        `<div class="page"><div class="box empty"><ha-icon icon="mdi:calendar-blank-outline"></ha-icon>${this._t('no_calendar')}</div></div></div>`);
       return;
     }
     if (!this._inRange(ccDayStart(now))) this._fetchToday(cals, now);
@@ -379,9 +379,10 @@ export class CalendarPanel extends CalendarAgendaCard {
     if (this._detail != null && this._evIndex(this._detail) < 0) this._detail = null;
     var body = { month: this._monthHtml, week: this._weekHtml, day: this._dayViewHtml, list: this._listHtml }[this._view].call(this, days, firsts, now);
     var pop = this._popupHtml();
-    this.shadowRoot.innerHTML = `${styles}<div class="panel" lang="${ccEsc(this._fmtLang())}">${this._panelHeader(now)}${this._tabBar(days)}` +
+    // In place (ccMorph): drawn again every minute, the page keeps its elements, its lists' scroll and its focus.
+    ccMorph(this.shadowRoot, `${styles}<div class="panel" lang="${ccEsc(this._fmtLang())}">${this._panelHeader(now)}${this._tabBar(days)}` +
       `<div class="page">${this._calChips()}${this._errorHtml()}<div class="weekwrap view-${this._view}">${body}</div></div>` +
-      (pop ? `<div class="backdrop">${pop}</div>` : '') + '</div>';
+      (pop ? `<div class="backdrop">${pop}</div>` : '') + '</div>');
   }
 
   // The cards' illustrated header across the page: the menu button, the calendar icon in the status colour, the
