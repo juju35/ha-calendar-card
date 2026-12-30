@@ -10,8 +10,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "node scripts/build.mjs",
-    "check": "node scripts/build.mjs && node --check dist/calendar-card.js",
+    "build": "node scripts/build.mjs && node scripts/minify.mjs",
+    "check": "npm run build && node --check dist/calendar-card.js",
     "screenshots": "node scripts/screenshots.mjs",
     "test": "node --test \"test/*.test.mjs\""
   },
@@ -19,6 +19,7 @@
   "devDependencies": {
     "acorn": "^8.19.0",
     "css-tree": "^3.2.1",
+    "esbuild": "^0.28.2",
     "playwright": "^1.65.1"
   }
 }
