@@ -79,6 +79,7 @@ export default {
   ed_max_events: 'Notikumi pirms „Citi notikumi”',
   ed_max_events_helper: '0, lai rādītu visu',
   ed_show_header: 'Galvene',
+  ed_animations: 'Animācijas',
   ed_illustration: 'Ilustrācija',
   ed_illustration_helper: 'Animēta aina galvenē; izslēgta: klasiskā galvene',
   ed_illustration_theme: 'Ilustrācijas motīvs',

@@ -79,6 +79,7 @@ export default {
   ed_max_events: 'Max antal händelser',
   ed_max_events_helper: '0 för att visa allt',
   ed_show_header: 'Rubrik',
+  ed_animations: 'Animationer',
   ed_illustration: 'Illustration',
   ed_illustration_helper: 'Animerad scen i rubriken; av: den klassiska rubriken',
   ed_illustration_theme: 'Illustrationstema',

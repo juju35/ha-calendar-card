@@ -79,6 +79,7 @@ export default {
   ed_max_events: 'Evenimente afișate',
   ed_max_events_helper: '0 pentru a afișa tot',
   ed_show_header: 'Antet',
+  ed_animations: 'Animații',
   ed_illustration: 'Ilustrație',
   ed_illustration_helper: 'Scenă animată în antet; dezactivată: antetul clasic',
   ed_illustration_theme: 'Tema ilustrației',

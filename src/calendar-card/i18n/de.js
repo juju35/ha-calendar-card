@@ -79,6 +79,7 @@ export default {
   ed_max_events: 'Termine vor „weitere“',
   ed_max_events_helper: '0, um alles anzuzeigen',
   ed_show_header: 'Kopfzeile',
+  ed_animations: 'Animationen',
   ed_illustration: 'Illustration',
   ed_illustration_helper: 'Animierte Szene in der Kopfzeile; aus: klassische Kopfzeile',
   ed_illustration_theme: 'Illustrationsdesign',

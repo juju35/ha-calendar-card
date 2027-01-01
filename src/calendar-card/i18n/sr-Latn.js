@@ -79,6 +79,7 @@ export default {
   ed_max_events: 'Događaji pre „još“',
   ed_max_events_helper: '0 za prikaz svih događaja',
   ed_show_header: 'Zaglavlje',
+  ed_animations: 'Animacije',
   ed_illustration: 'Ilustracija',
   ed_illustration_helper: 'Animirana scena u zaglavlju; isključeno: klasično zaglavlje',
   ed_illustration_theme: 'Tema ilustracije',

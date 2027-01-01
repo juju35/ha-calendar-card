@@ -161,6 +161,7 @@ language: en
 | `max_events` | both | `5` | Events shown before the folded **more** section (`0` shows everything) |
 | `show_header` | both | `true` | Header with today's date and the number of events today |
 | `illustration` | both | `true` | Illustrated header (today's calendar on a desk, status colour and animations); `false` for the classic header |
+| `animations` | both | `true` | The animations and the transitions: `false` stops everything that moves in this card, as the reduced motion setting of the system does for all of them |
 | `illustration_theme` | both | `auto` | `auto` (follows the Home Assistant theme: night with a dark theme, day with a light theme), `day` or `night` |
 | `show_location` | both | `true` | Show the event location |
 | `show_end_time` | both | `true` | Show the end time of timed events |

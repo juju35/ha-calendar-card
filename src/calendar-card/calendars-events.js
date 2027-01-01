@@ -6,7 +6,7 @@ export var CC_REFRESH = 5 * 60000;
 export var CC_DEFAULTS = {
   view: 'agenda', days_to_show: 7, max_events: 5, show_header: true, show_title: true, show_location: true, show_end_time: true,
   show_countdown: true, show_empty_days: false, show_past_events: false, add_button: true, edit_buttons: true,
-  illustration: true, illustration_theme: 'auto',
+  illustration: true, animations: true, illustration_theme: 'auto',
 };
 
 // Calendar features (CalendarEntityFeature): calendar.create_event, calendar/event/delete and

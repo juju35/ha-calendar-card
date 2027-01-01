@@ -79,6 +79,7 @@ export default {
   ed_max_events: 'Afspraken vóór ‘nog’',
   ed_max_events_helper: '0 om alles te tonen',
   ed_show_header: 'Koptekst',
+  ed_animations: 'Animaties',
   ed_illustration: 'Illustratie',
   ed_illustration_helper: 'Geanimeerde scène in de koptekst; uit: klassieke koptekst',
   ed_illustration_theme: 'Thema van de illustratie',

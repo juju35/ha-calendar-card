@@ -79,6 +79,7 @@ export default {
   ed_max_events: 'Событий до «Ещё»',
   ed_max_events_helper: '0 — показать все',
   ed_show_header: 'Шапка',
+  ed_animations: 'Анимации',
   ed_illustration: 'Иллюстрация',
   ed_illustration_helper: 'Анимированная сцена в шапке; выкл.: классическая шапка',
   ed_illustration_theme: 'Тема иллюстрации',

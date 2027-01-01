@@ -79,6 +79,7 @@ export default {
   ed_max_events: 'Eventos antes de «más»',
   ed_max_events_helper: '0 para mostrarlo todo',
   ed_show_header: 'Encabezado',
+  ed_animations: 'Animaciones',
   ed_illustration: 'Ilustración',
   ed_illustration_helper: 'Escena animada en el encabezado; desactivada: encabezado clásico',
   ed_illustration_theme: 'Tema de la ilustración',

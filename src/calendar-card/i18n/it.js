@@ -79,6 +79,7 @@ export default {
   ed_max_events: 'Eventi prima di «altri»',
   ed_max_events_helper: '0 per mostrare tutto',
   ed_show_header: 'Intestazione',
+  ed_animations: 'Animazioni',
   ed_illustration: 'Illustrazione',
   ed_illustration_helper: 'Scena animata nell’intestazione; disattivata: intestazione classica',
   ed_illustration_theme: 'Tema dell’illustrazione',
