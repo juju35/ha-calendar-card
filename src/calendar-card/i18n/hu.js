@@ -79,6 +79,7 @@ export default {
   ed_max_events: 'Események a „További” előtt',
   ed_max_events_helper: '0 esetén minden megjelenik',
   ed_show_header: 'Fejléc',
+  ed_animations: 'Animációk',
   ed_illustration: 'Illusztráció',
   ed_illustration_helper: 'Animált jelenet a fejlécben; ki: klasszikus fejléc',
   ed_illustration_theme: 'Illusztráció témája',

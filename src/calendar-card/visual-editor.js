@@ -51,6 +51,7 @@ export class CalendarAgendaCardEditor extends HTMLElement {
         type: 'grid', name: '', schema: [
           { name: 'show_header', selector: { boolean: {} } },
           { name: 'illustration', selector: { boolean: {} } },
+          { name: 'animations', selector: { boolean: {} } },
           { name: 'show_title', selector: { boolean: {} } },
           { name: 'show_location', selector: { boolean: {} } },
           { name: 'show_end_time', selector: { boolean: {} } },

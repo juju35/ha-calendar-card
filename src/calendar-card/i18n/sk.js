@@ -79,6 +79,7 @@ export default {
   ed_max_events: 'Udalosti pred „Ďalšie“',
   ed_max_events_helper: '0 na zobrazenie všetkého',
   ed_show_header: 'Hlavička',
+  ed_animations: 'Animácie',
   ed_illustration: 'Ilustrácia',
   ed_illustration_helper: 'Animovaná scéna v hlavičke; vypnuté: klasická hlavička',
   ed_illustration_theme: 'Téma ilustrácie',

@@ -79,6 +79,7 @@ export default {
   ed_max_events: 'Events before "more"',
   ed_max_events_helper: '0 to show everything',
   ed_show_header: 'Header',
+  ed_animations: 'Animations',
   ed_illustration: 'Illustration',
   ed_illustration_helper: 'Animated scene in the header; off: the classic header',
   ed_illustration_theme: 'Illustration theme',

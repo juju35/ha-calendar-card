@@ -79,6 +79,7 @@ export default {
   ed_max_events: 'Události před „Další“',
   ed_max_events_helper: '0 pro zobrazení všeho',
   ed_show_header: 'Záhlaví',
+  ed_animations: 'Animace',
   ed_illustration: 'Ilustrace',
   ed_illustration_helper: 'Animovaná scéna v záhlaví; vypnuto: klasické záhlaví',
   ed_illustration_theme: 'Motiv ilustrace',

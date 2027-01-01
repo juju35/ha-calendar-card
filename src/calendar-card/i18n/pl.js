@@ -79,6 +79,7 @@ export default {
   ed_max_events: 'Wydarzenia przed „Więcej”',
   ed_max_events_helper: '0, aby pokazać wszystko',
   ed_show_header: 'Nagłówek',
+  ed_animations: 'Animacje',
   ed_illustration: 'Ilustracja',
   ed_illustration_helper: 'Animowana scena w nagłówku; wyłączona: klasyczny nagłówek',
   ed_illustration_theme: 'Motyw ilustracji',

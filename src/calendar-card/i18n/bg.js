@@ -79,6 +79,7 @@ export default {
   ed_max_events: 'Събития преди „Още“',
   ed_max_events_helper: '0, за да се покаже всичко',
   ed_show_header: 'Заглавна част',
+  ed_animations: 'Анимации',
   ed_illustration: 'Илюстрация',
   ed_illustration_helper: 'Анимирана сцена в заглавната част; изключено: класическа заглавна част',
   ed_illustration_theme: 'Тема на илюстрацията',

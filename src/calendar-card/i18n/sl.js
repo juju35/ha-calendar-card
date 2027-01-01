@@ -79,6 +79,7 @@ export default {
   ed_max_events: 'Dogodki pred »Več«',
   ed_max_events_helper: '0 za prikaz vsega',
   ed_show_header: 'Glava',
+  ed_animations: 'Animacije',
   ed_illustration: 'Ilustracija',
   ed_illustration_helper: 'Animirani prizor v glavi; izklopljeno: klasična glava',
   ed_illustration_theme: 'Tema ilustracije',

@@ -79,6 +79,7 @@ export default {
   ed_max_events: 'Συμβάντα πριν το «Άλλα»',
   ed_max_events_helper: '0 για εμφάνιση όλων',
   ed_show_header: 'Κεφαλίδα',
+  ed_animations: 'Κινούμενα σχέδια',
   ed_illustration: 'Εικονογράφηση',
   ed_illustration_helper: 'Κινούμενη σκηνή στην κεφαλίδα· ανενεργή: κλασική κεφαλίδα',
   ed_illustration_theme: 'Θέμα εικονογράφησης',

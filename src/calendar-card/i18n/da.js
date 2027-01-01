@@ -79,6 +79,7 @@ export default {
   ed_max_events: 'Aftaler før »mere«',
   ed_max_events_helper: '0 for at vise alt',
   ed_show_header: 'Overskrift',
+  ed_animations: 'Animationer',
   ed_illustration: 'Illustration',
   ed_illustration_helper: 'Animeret scene i overskriften; fra: den klassiske overskrift',
   ed_illustration_theme: 'Illustrationstema',
